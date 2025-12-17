@@ -1,4 +1,4 @@
-# Explainability and Clinical Trust of Deep Learning in Glioblastoma Treatment Efficacy Prediction
+# Explainability and Clinical Trust of Deep Learning in Glioblastoma Treatment Efficacy Prediction : A Comprehensive Framework 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10](https://img.shields.io/badge/python-3.10-blue.svg)](https://www.python.org/)
@@ -124,9 +124,14 @@ We computed the correlation between pixel intensity (MRI signal) and attribution
 ### 1.2 Quantitative Layer-wise Analysis:
 The panels below quantify the model's focus towards key anatomical regions (GTV, Skull, Brain) across the network's depth. We report both the **Mean Intersection over Union (mIoU)** (spatial overlap of the binarized focus area with saliency maps 95th percentile for binarisation) and the **Relevance Mass** (continuous attribution density), defined as follows:
 
-| Intersection over Union (Jaccard) | Relevance Mass (Energy Ratio) |
-| :---: | :---: |
-| $\displaystyle \text{IoU} = \frac{\| \text{Mask}_{CAM} \cap \text{Mask}_{ROI} \|}{\| \text{Mask}_{CAM} \cup \text{Mask}_{ROI} \|}$ | $\displaystyle \text{RM}_{ROI} = \frac{\sum_{p \in ROI} S(p)}{\sum_{p \in Image} S(p)}$ |
+### Metrics Definitions
+
+**1. Intersection over Union (Jaccard)**
+$$\text{IoU} = \frac{\| \text{Mask}_{CAM} \cap \text{Mask}_{ROI} \|}{\| \text{Mask}_{CAM} \cup \text{Mask}_{ROI} \|}$$
+
+**2. Relevance Mass (Energy Ratio)**
+$$\text{RM}_{ROI} = \frac{\sum_{p \in ROI} S(p)}{\sum_{p \in Image} S(p)}$$
+
 <table align="center">
   <tr>
     <td align="center" colspan="2">
@@ -229,7 +234,7 @@ To differentiate genuine semantic encoding from probe overfitting, we adhered to
 While Linear Probing measures information correlation, **Activation Patching** measures information causality. We intervene on the network's internal state to identify which features are *necessary* and *sufficient* to flip a prediction.
 
 **1. Experimental Protocol (Test Set Only):**
-Unlike probing (which uses the residual stream), patching targets local layer outputs ($f(x)$). To ensure validity, we selected only high-confidence, correctly classified pairs from the **Test Set** ($100$ pairs **with replacement**) based on strict logit thresholds.
+Unlike probing (which uses the residual stream), patching targets local layer outputs (f(x)). To ensure validity, we selected only high-confidence, correctly classified pairs from the **Test Set** ($100$ pairs **with replacement**) based on strict logit thresholds.
 
 **Causal Intervention**
 To prove causality, we process two patients in parallel: a **Responder** (Source) and a **Non-Responder** (Target). We intercept the internal activation of the Source at a specific layer (e.g., Stage 2) and "graft" it into the Target's network during its forward pass. We then observe if the Target's final prediction flips.
@@ -277,9 +282,17 @@ To understand _why_ the model defaults to negative prognosis, we analyzed the la
     
 - **In Non-Responders:** A collapse in separability is observed. The distance between 'Brain' and 'Tumour' drops to **0.381 ± 0.311**. Without the global high-intensity driver (surgical anchor), the diffuse pathological signal of the tumour fails to overcome the activation threshold, leading to a classification based on low signal-to-noise ratio rather than true semantic understanding.
 
-| Cosine Distance Formula | Latent Alignment Evolution |
-| :---: | :---: |
-| $\displaystyle d_{cos}(\mathbf{z}_{img}, \mathbf{z}_{roi}) = 1 - \frac{\mathbf{z}_{img} \cdot \mathbf{z}_{roi}}{\|\mathbf{z}_{img}\| \|\mathbf{z}_{roi}\|}$ <br><br> *Measures the angular divergence between the global image representation and specific anatomical regions.* | <img src="outputs/7_cosine_latent_distance_rois_analysis/cosine_latent_distance_rois.png" width="100%"> |
+
+**Cosine Distance Formula**
+$$d_{cos}(\mathbf{z}_{img}, \mathbf{z}_{roi}) = 1 - \frac{\mathbf{z}_{img} \cdot \mathbf{z}_{roi}}{\|\mathbf{z}_{img}\| \|\mathbf{z}_{roi}\|}$$
+
+*Measures the angular divergence between the global image representation and specific anatomical regions.*
+
+<p align="center">
+  <img src="outputs/7_cosine_latent_distance_rois_analysis/cosine_latent_distance_rois.png" width="70%">
+  <br>
+  <em>Figure: Evolution of latent alignment across layers.</em>
+</p>
 
 </details>
 
