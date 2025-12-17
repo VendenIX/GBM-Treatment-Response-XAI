@@ -205,3 +205,12 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+*.pth 
+*.safetensors
+*.dcm 
+*.nii
+*.nii.gz 
+*.h5 
+.DS_Store 
+*.ckpt 
