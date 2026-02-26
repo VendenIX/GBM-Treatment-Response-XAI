@@ -197,7 +197,8 @@ def print_verbose_gee_summary(
     model_title: str,
     outcome_var: str,
     family: str,
-    baseline: str
+    baseline: str,
+    STATISTICAL_ALPHA: float = 0.05
 ) -> None:
     """
     prints a verbose, human-readable summary of GEE results.
@@ -248,7 +249,7 @@ def print_verbose_gee_summary(
     if param_count == 0:
         print("    no parameters (besides intercept) were found for this model.")
 
-def run_gee_analysis(df_long: pd.DataFrame) -> None:
+def run_gee_analysis(df_long: pd.DataFrame, STATISTICAL_ALPHA: float = 0.05) -> None:
     """
     performs a comprehensive generalized estimating equations (gee) analysis.
     
@@ -279,7 +280,7 @@ def run_gee_analysis(df_long: pd.DataFrame) -> None:
         results_acc_p1 = model_acc_p1.fit()
         print_verbose_gee_summary(
             results_acc_p1, "Test 1: Accuracy (vs P1)",
-            "is_correct", "binomial", "Phase 1 (Expert)"
+            "is_correct", "binomial", "Phase 1 (Expert)", STATISTICAL_ALPHA=STATISTICAL_ALPHA
         )
         
         # model 2: confidence
@@ -293,10 +294,22 @@ def run_gee_analysis(df_long: pd.DataFrame) -> None:
         results_conf_p1 = model_conf_p1.fit()
         print_verbose_gee_summary(
             results_conf_p1, "Test 2: Confidence (vs P1)",
-            "score_expert", "gaussian", "Phase 1 (Expert)"
+            "score_expert", "gaussian", "Phase 1 (Expert)", STATISTICAL_ALPHA=STATISTICAL_ALPHA
         )
         
     except Exception as e:
+        print(f"   error: GEE models vs phase 1 failed. {e}")
+        print(f"   error: GEE models vs phase 1 failed. {e}")
+        print(f"   error: GEE models vs phase 1 failed. {e}")
+        print(f"   error: GEE models vs phase 1 failed. {e}")
+        print(f"   error: GEE models vs phase 1 failed. {e}")
+        print(f"   error: GEE models vs phase 1 failed. {e}")
+        print(f"   error: GEE models vs phase 1 failed. {e}")
+        print(f"   error: GEE models vs phase 1 failed. {e}")
+        print(f"   error: GEE models vs phase 1 failed. {e}")
+        print(f"   error: GEE models vs phase 1 failed. {e}")
+        print(f"   error: GEE models vs phase 1 failed. {e}")
+        print(f"   error: GEE models vs phase 1 failed. {e}")
         print(f"   error: GEE models vs phase 1 failed. {e}")
 
     # --- models 3 & 4: critical comparison (phase 3 vs. phase 2) ---
@@ -325,7 +338,7 @@ def run_gee_analysis(df_long: pd.DataFrame) -> None:
         results_acc_p2 = model_acc_p2.fit()
         print_verbose_gee_summary(
             results_acc_p2, "Test 3: Accuracy (P3 vs P2)",
-            "is_correct", "binomial", "Phase 2 (Expert+AI)"
+            "is_correct", "binomial", "Phase 2 (Expert+AI)", STATISTICAL_ALPHA=STATISTICAL_ALPHA
         )
 
         # model 4: confidence
@@ -339,7 +352,7 @@ def run_gee_analysis(df_long: pd.DataFrame) -> None:
         results_conf_p2 = model_conf_p2.fit()
         print_verbose_gee_summary(
             results_conf_p2, "Test 4: Confidence (P3 vs P2)",
-            "score_expert", "gaussian", "Phase 2 (Expert+AI)"
+            "score_expert", "gaussian", "Phase 2 (Expert+AI)", STATISTICAL_ALPHA=STATISTICAL_ALPHA
         )
         
     except Exception as e:
@@ -361,7 +374,7 @@ def run_gee_analysis(df_long: pd.DataFrame) -> None:
         results_acc_int = model_acc_int.fit()
         print_verbose_gee_summary(
             results_acc_int, "Test 5: Interaction on Accuracy",
-            "is_correct", "binomial", "Phase 2 (Expert+AI)"
+            "is_correct", "binomial", "Phase 2 (Expert+AI)", STATISTICAL_ALPHA=STATISTICAL_ALPHA
         )
 
         # model 6: interaction on confidence
@@ -376,7 +389,7 @@ def run_gee_analysis(df_long: pd.DataFrame) -> None:
         results_conf_int = model_conf_int.fit()
         print_verbose_gee_summary(
             results_conf_int, "Test 6: Interaction on Confidence",
-            "score_expert", "gaussian", "Phase 2 (Expert+AI)"
+            "score_expert", "gaussian", "Phase 2 (Expert+AI)", STATISTICAL_ALPHA=STATISTICAL_ALPHA
         )
         
     except Exception as e:
